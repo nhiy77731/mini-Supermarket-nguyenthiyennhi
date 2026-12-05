@@ -18,4 +18,4 @@
 
 1. Mở file `mini-Supermarket-nguyenthiyennhi.sln` bằng Visual Studio.
 2. Chuột phải vào Solution -> **Configure Startup Projects...** -> chọn **Multiple startup projects**, đặt **Start** cho cả `MiniSupermarket.API` và `MiniSupermarket.WinForms`.
-3. Nhấn **F5** để khởi chạy đồng thời Web API (`https://localhost:7243/swagger`) và ứng dụng WinForms.
+3. Nhấn **F5** để khởi chạy đồng thời Web API (`http://localhost:5091/swagger`) và ứng dụng WinForms.
