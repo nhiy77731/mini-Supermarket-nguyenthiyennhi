@@ -101,7 +101,6 @@
             // 
             txtMembershipRank.Location = new Point(150, 168);
             txtMembershipRank.Name = "txtMembershipRank";
-            txtMembershipRank.ReadOnly = true;
             txtMembershipRank.Size = new Size(300, 31);
             txtMembershipRank.TabIndex = 5;
             // 
