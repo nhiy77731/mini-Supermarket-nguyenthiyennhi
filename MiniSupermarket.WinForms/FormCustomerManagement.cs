@@ -10,6 +10,11 @@ namespace MiniSupermarket.WinForms
             InitializeComponent();
         }
 
+        private HttpClient GetAuthenticatedClient()
+        {
+            return ApiClientService.GetAuthenticatedClient();
+        }
+
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {
             await LoadCustomersAsync();
@@ -24,7 +29,7 @@ namespace MiniSupermarket.WinForms
         {
             await RunApiRequestAsync(async () =>
             {
-                var customers = await ApiClient.Client.GetFromJsonAsync<List<CustomerDto>>("customers");
+                var customers = await GetAuthenticatedClient().GetFromJsonAsync<List<CustomerDto>>("customers");
                 if (customers is null)
                 {
                     throw new JsonException("API không trả về danh sách khách hàng.");
@@ -47,7 +52,7 @@ namespace MiniSupermarket.WinForms
             await RunApiRequestAsync(async () =>
             {
                 var path = $"customers/search?keyword={Uri.EscapeDataString(keyword)}";
-                var customers = await ApiClient.Client.GetFromJsonAsync<List<CustomerDto>>(path);
+                var customers = await GetAuthenticatedClient().GetFromJsonAsync<List<CustomerDto>>(path);
                 if (customers is null)
                 {
                     throw new JsonException("API không trả về kết quả tìm kiếm.");
@@ -76,7 +81,7 @@ namespace MiniSupermarket.WinForms
 
             await RunApiRequestAsync(async () =>
             {
-                using var response = await ApiClient.Client.PostAsJsonAsync("customers", customer);
+                using var response = await GetAuthenticatedClient().PostAsJsonAsync("customers", customer);
                 await ApiClient.EnsureSuccessAsync(response);
                 MessageBox.Show(this, "Đã thêm khách hàng.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearCustomerFields();
@@ -110,7 +115,7 @@ namespace MiniSupermarket.WinForms
 
             await RunApiRequestAsync(async () =>
             {
-                using var response = await ApiClient.Client.PutAsJsonAsync($"customers/{customerId}", customer);
+                using var response = await GetAuthenticatedClient().PutAsJsonAsync($"customers/{customerId}", customer);
                 await ApiClient.EnsureSuccessAsync(response);
                 MessageBox.Show(this, "Đã cập nhật khách hàng.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 await LoadCustomersAsync();
@@ -133,7 +138,7 @@ namespace MiniSupermarket.WinForms
 
             await RunApiRequestAsync(async () =>
             {
-                using var response = await ApiClient.Client.DeleteAsync($"customers/{customerId}");
+                using var response = await GetAuthenticatedClient().DeleteAsync($"customers/{customerId}");
                 await ApiClient.EnsureSuccessAsync(response);
                 MessageBox.Show(this, "Đã xóa khách hàng.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearCustomerFields();

@@ -94,6 +94,7 @@
             // 
             txtAddress.Location = new Point(650, 123);
             txtAddress.Name = "txtAddress";
+            txtAddress.PlaceholderText = "Phường..., TP. Hồ Chí Minh";
             txtAddress.Size = new Size(420, 31);
             txtAddress.TabIndex = 4;
             // 
