@@ -24,7 +24,7 @@ namespace MiniSupermarket.WinForms
         {
             await RunApiRequestAsync(async () =>
             {
-                var categories = await ApiClient.Client.GetFromJsonAsync<List<CategoryDto>>("categories");
+                var categories = await GetAuthenticatedClient().GetFromJsonAsync<List<CategoryDto>>("categories");
                 if (categories is null)
                 {
                     throw new JsonException("API không trả về danh sách danh mục.");
@@ -47,7 +47,7 @@ namespace MiniSupermarket.WinForms
             await RunApiRequestAsync(async () =>
             {
                 var path = $"categories/search?keyword={Uri.EscapeDataString(keyword)}";
-                var categories = await ApiClient.Client.GetFromJsonAsync<List<CategoryDto>>(path);
+                var categories = await GetAuthenticatedClient().GetFromJsonAsync<List<CategoryDto>>(path);
                 if (categories is null)
                 {
                     throw new JsonException("API không trả về kết quả tìm kiếm.");
@@ -74,7 +74,7 @@ namespace MiniSupermarket.WinForms
 
             await RunApiRequestAsync(async () =>
             {
-                using var response = await ApiClient.Client.PostAsJsonAsync("categories", category);
+                using var response = await GetAuthenticatedClient().PostAsJsonAsync("categories", category);
                 await ApiClient.EnsureSuccessAsync(response);
                 MessageBox.Show(this, "Đã thêm danh mục.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearCategoryFields();
@@ -105,7 +105,7 @@ namespace MiniSupermarket.WinForms
 
             await RunApiRequestAsync(async () =>
             {
-                using var response = await ApiClient.Client.PutAsJsonAsync($"categories/{categoryId}", category);
+                using var response = await GetAuthenticatedClient().PutAsJsonAsync($"categories/{categoryId}", category);
                 await ApiClient.EnsureSuccessAsync(response);
                 MessageBox.Show(this, "Đã cập nhật danh mục.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 await LoadCategoriesAsync();
@@ -128,12 +128,17 @@ namespace MiniSupermarket.WinForms
 
             await RunApiRequestAsync(async () =>
             {
-                using var response = await ApiClient.Client.DeleteAsync($"categories/{categoryId}");
+                using var response = await GetAuthenticatedClient().DeleteAsync($"categories/{categoryId}");
                 await ApiClient.EnsureSuccessAsync(response);
                 MessageBox.Show(this, "Đã xóa danh mục.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearCategoryFields();
                 await LoadCategoriesAsync();
             }, "xóa danh mục");
+        }
+
+        private HttpClient GetAuthenticatedClient()
+        {
+            return ApiClientService.GetAuthenticatedClient();
         }
 
         private void dgvCategories_SelectionChanged(object sender, EventArgs e)
